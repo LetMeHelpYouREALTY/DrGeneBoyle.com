@@ -33,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'tags',
   ].map((route) => ({
     url: `${siteUrl}/${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
   }))
 
   return [...staticRoutes, ...blogRoutes]
