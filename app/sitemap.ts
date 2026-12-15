@@ -16,11 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     '',
+    'advisory',
+    'experience',
     'blog',
     'topics',
-    'projects',
     'topics/motherhood-and-smi',
     'topics/ctmt-attention',
+    'faq/acquisition',
     'faq/motherhood-smi',
     'faq/ctmt-attention',
     'glossary',

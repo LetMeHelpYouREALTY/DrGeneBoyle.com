@@ -100,7 +100,9 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
   jsonLd['author'] = authorDetails.map((author) => {
     return {
       '@type': 'Person',
+      '@id': `${siteMetadata.siteUrl}/about#person`,
       name: author.name,
+      url: `${siteMetadata.siteUrl}/about`,
     }
   })
 

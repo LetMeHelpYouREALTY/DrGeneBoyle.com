@@ -2,12 +2,43 @@ import Link from '@/components/Link'
 import Image from '@/components/Image'
 import Tag from '@/components/Tag'
 import HomeHero from '@/components/HomeHero'
+import GuideGrid from '@/components/GuideGrid'
 import NapBlock from '@/components/NapBlock'
 import siteMetadata from '@/data/siteMetadata'
+import { experience } from '@/data/experience'
 import { pageMedia } from '@/data/pageMedia'
 import { formatDate } from 'pliny/utils/formatDate'
 
 const MAX_DISPLAY = 6
+
+const h2 =
+  'font-display text-3xl font-semibold tracking-tight text-balance text-gray-900 sm:text-4xl dark:text-gray-100'
+
+const highlights = experience.filter((job) =>
+  [
+    'KLB Consultants',
+    'Boyle Family Office',
+    'Samaritan Pharmaceuticals',
+    'United States Navy',
+  ].includes(job.organization)
+)
+
+const research = [
+  {
+    href: '/topics/ctmt-attention',
+    title: 'Measuring attention in children with the CTMT-2',
+    summary:
+      'A 2024 dissertation study of 30 children and adolescents, ages 8 to 15, at Fielding Graduate University.',
+    image: pageMedia.homeFeatureCtmt,
+  },
+  {
+    href: '/topics/motherhood-and-smi',
+    title: 'Motherhood and serious mental illness',
+    summary:
+      'Five themes from a 2019 study in the Psychiatric Rehabilitation Journal, co-authored with Mizock, Merg and Kompaniez-Dunigan.',
+    image: pageMedia.homeFeature,
+  },
+]
 
 type PostItem = {
   slug: string
@@ -24,90 +55,78 @@ export default function Home({ posts }: { posts: PostItem[] }) {
     <>
       <HomeHero imageSrc={pageMedia.home.src} imageAlt={pageMedia.home.alt} />
 
-      <section className="mt-14 grid items-center gap-8 md:grid-cols-2">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
-          <Image
-            src={pageMedia.homeFeature.src}
-            alt={pageMedia.homeFeature.alt}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
+      <section className="mt-24">
+        <h2 className={h2}>Where a financial model meets a public approval</h2>
+        <div className="mt-5 grid gap-6 text-lg leading-relaxed text-gray-700 md:grid-cols-2 md:gap-12 dark:text-gray-300">
+          <p>
+            Many multifamily deals are decided in the gap between the underwriting and the
+            entitlements. I work on the capital side of that gap: the acquisition model, the equity
+            waterfall and the due diligence, for family offices and land developers.
+          </p>
+          <p>
+            KLB founder Kelly Lynn Boyle leads entitlement strategy on the other side. These three
+            guides show the arithmetic behind the work, using invented numbers.
+          </p>
         </div>
-        <div>
-          <p className="text-accent text-xs font-semibold tracking-[0.18em] uppercase">
-            Featured topic
-          </p>
-          <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-gray-100">
-            Motherhood reimagined
-          </h2>
-          <p className="mt-4 max-w-lg text-lg text-gray-600 dark:text-gray-400">
-            Five grounded-theory themes from Mizock, Merg, Boyle & Kompaniez-Dunigan (2019)—built as
-            citable pages for clinicians and researchers.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/topics/motherhood-and-smi"
-              className="bg-accent hover:bg-accent-dark rounded-md px-5 py-2.5 text-sm font-semibold text-[color:var(--color-ink)]"
-            >
-              Open topic hub
+        <GuideGrid />
+        <p className="mt-8">
+          <Link href="/advisory" className="text-primary-600 font-semibold hover:underline">
+            What the advisory work covers
+          </Link>
+        </p>
+      </section>
+
+      <section className="bg-mist/80 mt-24 rounded-3xl px-6 py-12 sm:px-12">
+        <h2 className={h2}>A career across finance, law and psychology</h2>
+        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {highlights.map((job) => (
+            <li key={job.organization}>
+              <p className="text-accent font-semibold">{job.period}</p>
+              <h3 className="font-display mt-1 text-xl font-semibold text-gray-900 dark:text-gray-100">
+                {job.organization}
+              </h3>
+              <p className="mt-1 text-gray-700 dark:text-gray-300">{job.role}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8">
+          <Link href="/experience" className="btn-secondary">
+            Full career history
+          </Link>
+        </p>
+      </section>
+
+      <section className="mt-24">
+        <h2 className={h2}>Clinical psychology research</h2>
+        <div className="mt-8 grid gap-10 md:grid-cols-2">
+          {research.map((item) => (
+            <Link key={item.href} href={item.href} className="group block">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  fill
+                  className="object-cover transition duration-500 group-hover:scale-[1.02]"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+              <h3 className="font-display mt-5 text-2xl font-semibold text-gray-900 group-hover:underline dark:text-gray-100">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-lg text-gray-700 dark:text-gray-300">{item.summary}</p>
             </Link>
-            <Link
-              href="/blog/motherhood-reimagined-smi-parenting"
-              className="rounded-md border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-800 dark:border-gray-600 dark:text-gray-100"
-            >
-              Read research brief
-            </Link>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className="mt-14 grid items-center gap-8 md:grid-cols-2">
-        <div className="order-2 md:order-1">
-          <p className="text-accent text-xs font-semibold tracking-[0.18em] uppercase">
-            Dissertation
-          </p>
-          <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-gray-100">
-            CTMT-2 & attention
-          </h2>
-          <p className="mt-4 max-w-lg text-lg text-gray-600 dark:text-gray-400">
-            Boyle (2024): CTMT-2 performance linked to WISC-V processing speed and TEA-Ch2
-            selective/everyday attention in ages 8–15 (*N* = 30).
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/topics/ctmt-attention"
-              className="bg-accent hover:bg-accent-dark rounded-md px-5 py-2.5 text-sm font-semibold text-[color:var(--color-ink)]"
-            >
-              Open topic hub
-            </Link>
-            <Link
-              href="/blog/ctmt-attention-trail-making-dissertation"
-              className="rounded-md border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-800 dark:border-gray-600 dark:text-gray-100"
-            >
-              Read dissertation brief
-            </Link>
-          </div>
-        </div>
-        <div className="relative order-1 aspect-[16/10] overflow-hidden rounded-2xl md:order-2">
-          <Image
-            src={pageMedia.homeFeatureCtmt.src}
-            alt={pageMedia.homeFeatureCtmt.alt}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
-        </div>
-      </section>
-
-      <section className="mt-16">
+      <section className="mt-24">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-gray-100">
               Latest insights
             </h2>
             <p className="mt-2 max-w-2xl text-gray-600 dark:text-gray-400">
-              Answer-first briefs for clinicians, researchers, and institutional readers.
+              Short briefs on acquisitions, private capital and clinical research.
             </p>
           </div>
           <Link href="/blog" className="text-primary-500 hidden text-sm font-semibold sm:inline">

@@ -87,6 +87,9 @@ module.exports = () => {
       ],
       unoptimized,
     },
+    async redirects() {
+      return [{ source: '/projects', destination: '/advisory', permanent: true }]
+    },
     async headers() {
       return [
         {

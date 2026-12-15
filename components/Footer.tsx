@@ -29,6 +29,15 @@ export default function Footer() {
             </a>
           </p>
           <p className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1">
+            <Link href="/advisory" className="text-primary-500 hover:underline">
+              Advisory
+            </Link>
+            <Link href="/experience" className="text-primary-500 hover:underline">
+              Experience
+            </Link>
+            <Link href="/faq/acquisition" className="text-primary-500 hover:underline">
+              Acquisition FAQ
+            </Link>
             <Link href="/publications" className="text-primary-500 hover:underline">
               Publications
             </Link>
@@ -37,6 +46,12 @@ export default function Footer() {
             </Link>
             <Link href="/topics/motherhood-and-smi" className="text-primary-500 hover:underline">
               Motherhood & SMI
+            </Link>
+            <Link href="/credentials" className="text-primary-500 hover:underline">
+              Credentials
+            </Link>
+            <Link href="/linkedin" className="text-primary-500 hover:underline">
+              LinkedIn
             </Link>
             <Link href="/contact" className="text-primary-500 hover:underline">
               Contact

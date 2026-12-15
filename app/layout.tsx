@@ -12,11 +12,11 @@ import JsonLd from '@/components/JsonLd'
 import siteMetadata from '@/data/siteMetadata'
 import { siteMedia } from '@/data/siteMedia'
 import { cloudflareImageUrl, isCloudflareImagesConfigured } from '@/lib/cloudflare-images'
-import { organizationSchema, personSchema } from '@/lib/schema'
+import { organizationSchema, personSchema, webSiteSchema } from '@/lib/schema'
 import { ThemeProviders } from './theme-providers'
 import { Metadata } from 'next'
 
-import Script from "next/script";
+import Script from 'next/script'
 const dmSans = DM_Sans({
   subsets: ['latin'],
   display: 'swap',
@@ -118,7 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f2744" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
-        <JsonLd data={[personSchema(), organizationSchema()]} />
+        <JsonLd data={[webSiteSchema(), personSchema(), organizationSchema()]} />
         <ThemeProviders>
           <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
           <SectionContainer>
@@ -129,7 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </SectionContainer>
         </ThemeProviders>
-      
+
         {/* Follow Up Boss pixel (Widget Tracker) */}
         <Script id="fub-widget-tracker" strategy="afterInteractive">{`
 (function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
@@ -140,7 +140,7 @@ e.parentNode.insertBefore(t,e);})
 window.widgetTracker("create", "WT-XQHVYQWW");
 window.widgetTracker("send", "pageview");
         `}</Script>
-</body>
+      </body>
     </html>
   )
 }

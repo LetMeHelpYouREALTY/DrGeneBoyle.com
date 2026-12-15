@@ -1,5 +1,6 @@
 import Image from '@/components/Image'
 import Link from '@/components/Link'
+import { siteMedia } from '@/data/siteMedia'
 
 type HomeHeroProps = {
   imageSrc: string
@@ -8,39 +9,45 @@ type HomeHeroProps = {
 
 export default function HomeHero({ imageSrc, imageAlt }: HomeHeroProps) {
   return (
-    <section className="page-hero relative left-1/2 w-screen max-w-[100vw] -translate-x-1/2 overflow-hidden">
-      <div className="absolute inset-0">
-        <Image src={imageSrc} alt={imageAlt} title={imageAlt} fill className="object-cover" priority sizes="100vw" />
-        <span className="sr-only">{imageAlt}</span>
-        <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--color-ink)] via-[color:var(--color-ink)]/88 to-[color:var(--color-ink)]/45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[color:var(--color-ink)]/70 via-transparent to-[color:var(--color-ink)]/20" />
-      </div>
-
-      <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-6 pt-28 pb-14 sm:px-10 sm:pb-20">
-        <p className="text-accent mb-4 text-xs font-semibold tracking-[0.22em] uppercase">
-          Research & Insights · KLB Consultants
-        </p>
-        <h1 className="font-display max-w-4xl text-5xl leading-[1.05] font-semibold text-white sm:text-6xl md:text-7xl">
+    <section className="page-hero grid items-center gap-10 pt-8 lg:grid-cols-2 lg:gap-14 lg:pt-12">
+      <div>
+        <h1 className="font-display text-5xl leading-[1.05] font-semibold text-gray-900 sm:text-6xl dark:text-white">
           Eugene Boyle, Ph.D.
+          <span className="text-accent mt-4 block text-2xl leading-snug text-balance sm:text-3xl">
+            Multifamily acquisition underwriting, private equity and clinical research
+          </span>
         </h1>
-        <p className="mt-5 max-w-xl text-lg text-white/88 sm:text-xl">
-          CTMT-2 attentional assessment dissertation and motherhood & SMI research—plus acquisition
-          insight across California and Nevada.
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+          Managing Director at KLB Consultants. I underwrite multifamily and mixed-use acquisitions
+          in California and Nevada, and I direct private placements for Boyle Family Office.
         </p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <Link
-            href="/topics/ctmt-attention"
-            className="bg-accent hover:bg-accent-dark rounded-md px-6 py-3 text-sm font-semibold text-[color:var(--color-ink)] transition"
-          >
-            Explore CTMT-2 research
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/advisory" className="btn-primary">
+            See the advisory work
           </Link>
-          <Link
-            href="/topics/motherhood-and-smi"
-            className="rounded-md border border-white/45 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
-          >
-            Motherhood & SMI
+          <Link href="/contact" className="btn-secondary">
+            Get in touch
           </Link>
         </div>
+      </div>
+      <div className="relative">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+          <Image
+            src={imageSrc}
+            alt={imageAlt}
+            fill
+            className="object-cover"
+            priority
+            sizes="(max-width: 1024px) 100vw, 560px"
+          />
+        </div>
+        <Image
+          src={siteMedia.eugeneBoyleHeadshot.local}
+          alt="Eugene Boyle, Ph.D."
+          width={276}
+          height={276}
+          className="absolute -bottom-6 left-6 h-28 w-28 rounded-full border-4 border-white object-cover sm:h-36 sm:w-36 dark:border-gray-950"
+        />
       </div>
     </section>
   )

@@ -16,7 +16,7 @@ const siteIdentity = {
     name: 'KLB Consultants Ltd',
     url: 'https://www.linkedin.com/company/klb-consultants-ltd',
     description:
-      'Family office and land developer advisory: acquisition brokerage, waterfall equity structuring, and public-agency entitlements for multifamily and mixed-use projects across California and Nevada.',
+      'Family office and land developer advisory: acquisition underwriting, due diligence, waterfall equity structuring, and public-agency entitlement strategy for multifamily and mixed-use projects across California and Nevada.',
   },
   additionalRoles: [
     {
@@ -80,8 +80,23 @@ const siteIdentity = {
     },
   ],
   credentials: [
-    'Registered U.S. Patent Agent (USPTO, issued Feb 2004)',
+    'Registered U.S. Patent Agent, Reg. No. 55,018 (USPTO, issued Feb 2004)',
     'California Real Estate Salesperson, License 02282581 (California Department of Real Estate)',
+  ],
+  // Structured form of the credentials above, for schema.org hasCredential
+  credentialRecords: [
+    {
+      name: 'Registered U.S. Patent Agent',
+      category: 'Professional registration',
+      id: '55,018',
+      issuer: 'United States Patent and Trademark Office',
+    },
+    {
+      name: 'California Real Estate Salesperson',
+      category: 'license',
+      id: '02282581',
+      issuer: 'California Department of Real Estate',
+    },
   ],
   memberships: [
     'American Psychological Association',
@@ -109,6 +124,9 @@ const siteIdentity = {
     'Pre-IPO SPV structuring',
     'Multifamily and mixed-use real estate',
     'Financial due diligence',
+    'Equity waterfall structuring',
+    'Entitlement risk',
+    'SEC reporting',
   ],
   description:
     'Eugene Boyle, Ph.D. (Eugene Joseph Boyle) is Managing Director at KLB Consultants and Investment Director at Boyle Family Office. His Fielding Graduate University dissertation (2024-12-02) found CTMT-2 performance associated with WISC-V Processing Speed and TEA-Ch2 selective/everyday attention in school-aged children and adolescents (N = 30, ages 8–15), supporting CTMT-2 as a supplemental attentional assessment tool. He is a co-author of Motherhood reimagined: Experiences of women with SMI surrounding parenting (Psychiatric Rehabilitation Journal, 2019), with training in clinical and forensic psychology (Fielding Graduate University; Heartland Behavioral Healthcare internship) and prior service as a public-company CFO.',

@@ -8,10 +8,10 @@ import NapBlock from '@/components/NapBlock'
 import PageHero from '@/components/PageHero'
 import siteMetadata from '@/data/siteMetadata'
 import { pageMedia } from '@/data/pageMedia'
-import { organizationSchema, personSchema } from '@/lib/schema'
+import { breadcrumbSchema, webPageSchema } from '@/lib/schema'
 
 export const metadata = genPageMetadata({
-  title: 'About Eugene Boyle, Ph.D.',
+  title: 'About',
   description:
     'About Eugene Boyle, Ph.D.—Managing Director at KLB Consultants, Investment Director at Boyle Family Office, and co-author of Motherhood reimagined (Psychiatric Rehabilitation Journal, 2019).',
   image: pageMedia.about.src,
@@ -24,11 +24,25 @@ export default function Page() {
 
   return (
     <>
-      <JsonLd data={[personSchema(), organizationSchema()]} />
+      <JsonLd
+        data={[
+          webPageSchema({
+            title: 'About Eugene Boyle, Ph.D.',
+            description: siteMetadata.description,
+            path: '/about',
+            image: pageMedia.about,
+            type: 'ProfilePage',
+          }),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'About', path: '/about' },
+          ]),
+        ]}
+      />
       <div className="space-y-8 pt-6">
         <PageHero
           eyebrow="About"
-          title="Eugene Boyle, Ph.D."
+          title="About Eugene Boyle, Ph.D."
           summary="Managing Director at KLB Consultants · Investment Director at Boyle Family Office · Co-author of Motherhood Reimagined"
           imageSrc={pageMedia.about.src}
           imageAlt={pageMedia.about.alt}
@@ -39,8 +53,8 @@ export default function Page() {
               label: 'LinkedIn profile',
               primary: true,
             },
-            { href: '/topics/ctmt-attention', label: 'CTMT-2 research' },
-            { href: '/topics/motherhood-and-smi', label: 'Motherhood & SMI' },
+            { href: '/experience', label: 'Career experience' },
+            { href: '/advisory', label: 'Advisory work' },
           ]}
         />
         <AuthorLayout content={mainContent}>

@@ -33,6 +33,6 @@ export const motherhoodSmiFaqs: FaqItem[] = [
   {
     question: 'What does Eugene Boyle do at KLB Consultants?',
     answer:
-      'As Managing Director of KLB Consultants (California and Nevada), he leads financial modeling, due diligence, and waterfall deal structuring for family office and land developer clients on multifamily and mixed-use acquisitions, including acquisition brokerage and public-agency entitlement support. He also serves as Investment Director of Boyle Family Office, focusing on pre-IPO and multi-asset private placements.',
+      'As Managing Director of KLB Consultants (California and Nevada), he leads financial modeling, due diligence, and waterfall deal structuring for family office and land developer clients on multifamily and mixed-use acquisitions. He also serves as Investment Director of Boyle Family Office, focusing on pre-IPO and multi-asset private placements.',
   },
 ]

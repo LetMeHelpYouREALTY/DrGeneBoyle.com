@@ -27,47 +27,38 @@ export default function PageHero({
   ctas = [],
 }: PageHeroProps) {
   return (
-    <section className="page-hero relative overflow-hidden rounded-2xl">
-      <div className="absolute inset-0">
-        <Image
-          src={imageSrc}
-          alt={imageAlt}
-          title={imageAlt}
-          fill
-          className="object-cover"
-          priority={priority}
-          sizes="(max-width: 768px) 100vw, 1100px"
-        />
-        <span className="sr-only">{imageAlt}</span>
-        <div className="absolute inset-0 bg-gradient-to-r from-[color:var(--color-ink)]/92 via-[color:var(--color-ink)]/78 to-[color:var(--color-ink)]/35" />
-      </div>
-      <div className="relative z-10 flex min-h-[22rem] flex-col justify-end px-6 py-10 sm:min-h-[26rem] sm:px-10 sm:py-14">
-        {eyebrow ? (
-          <p className="font-display text-accent mb-3 text-sm tracking-[0.18em] uppercase">
-            {eyebrow}
-          </p>
-        ) : null}
-        <h1 className="font-display max-w-3xl text-4xl leading-tight font-semibold text-white sm:text-5xl md:text-6xl">
+    <section className="page-hero grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+      <div>
+        {eyebrow ? <p className="text-accent mb-3 font-semibold">{eyebrow}</p> : null}
+        <h1 className="font-display text-4xl leading-tight font-semibold text-balance text-gray-900 sm:text-5xl dark:text-white">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-base text-white/85 sm:text-lg">{summary}</p>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-gray-700 dark:text-gray-300">
+          {summary}
+        </p>
         {ctas.length > 0 ? (
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             {ctas.map((cta) => (
               <Link
                 key={cta.href + cta.label}
                 href={cta.href}
-                className={
-                  cta.primary
-                    ? 'bg-accent hover:bg-accent-dark rounded-md px-5 py-2.5 text-sm font-semibold text-[color:var(--color-ink)] transition'
-                    : 'rounded-md border border-white/40 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10'
-                }
+                className={cta.primary ? 'btn-primary' : 'btn-secondary'}
               >
                 {cta.label}
               </Link>
             ))}
           </div>
         ) : null}
+      </div>
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[16/10]">
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          className="object-cover"
+          priority={priority}
+          sizes="(max-width: 1024px) 100vw, 560px"
+        />
       </div>
     </section>
   )

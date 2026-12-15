@@ -12,8 +12,7 @@ export const ctmtAttentionFaqs: FaqItem[] = [
   },
   {
     question: 'Who was studied in the CTMT-2 dissertation?',
-    answer:
-      'The sample included school-aged children and adolescents (N = 30), ages 8–15.',
+    answer: 'The sample included school-aged children and adolescents (N = 30), ages 8–15.',
   },
   {
     question: 'Which measures were used alongside the CTMT-2?',
