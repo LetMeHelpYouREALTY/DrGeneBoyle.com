@@ -120,7 +120,12 @@ export function faqPageSchema(faqs: FaqItem[], pageUrl: string) {
   }
 }
 
-export function definedTermSchema(term: string, description: string, pageUrl: string) {
+export function definedTermSchema(
+  term: string,
+  description: string,
+  pageUrl: string,
+  setName: string
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'DefinedTerm',
@@ -129,8 +134,8 @@ export function definedTermSchema(term: string, description: string, pageUrl: st
     url: pageUrl,
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
-      name: 'Motherhood and SMI Glossary',
-      url: `${siteMetadata.siteUrl}/glossary`,
+      name: setName,
+      url: pageUrl.split('#')[0],
     },
   }
 }
