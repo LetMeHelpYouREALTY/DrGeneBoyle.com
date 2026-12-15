@@ -30,7 +30,7 @@ export default function GlossaryPage() {
       { name: 'Glossary', path },
     ]),
     ...motherhoodSmiGlossary.map((item) =>
-      definedTermSchema(item.term, item.definition, `${pageUrl}#${item.slug}`)
+      definedTermSchema(item.term, item.definition, `${pageUrl}#${item.slug}`, title)
     ),
   ]
 

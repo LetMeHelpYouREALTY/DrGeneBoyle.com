@@ -30,7 +30,7 @@ export default function CtmtAttentionGlossaryPage() {
       { name: 'Glossary: CTMT-2', path },
     ]),
     ...ctmtAttentionGlossary.map((item) =>
-      definedTermSchema(item.term, item.definition, `${pageUrl}#${item.slug}`)
+      definedTermSchema(item.term, item.definition, `${pageUrl}#${item.slug}`, title)
     ),
   ]
 

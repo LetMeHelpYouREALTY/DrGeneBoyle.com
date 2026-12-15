@@ -9,9 +9,9 @@ import siteMetadata from '@/data/siteMetadata'
 import { genPageMetadata } from 'app/seo'
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema'
 
-const title = 'FAQ: CTMT-2 & Attentional Assessment'
+const title = 'CTMT-2 Questions and Answers'
 const description =
-  'Answer-first FAQ on Eugene Boyle’s 2024 CTMT-2 dissertation—sample, measures, findings, and clinical framing for children and adolescents.'
+  'What the CTMT-2 test is, whether it can diagnose ADHD, and what Eugene Boyle’s 2024 dissertation found in 30 students.'
 const path = '/faq/ctmt-attention'
 
 export const metadata = genPageMetadata({
@@ -28,7 +28,8 @@ export default function CtmtAttentionFaqPage() {
     faqPageSchema(ctmtAttentionFaqs, pageUrl),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
-      { name: 'FAQ: CTMT-2 & attention', path },
+      { name: 'Questions and answers', path: '/faq' },
+      { name: 'CTMT-2', path },
     ]),
   ]
 
@@ -39,14 +40,15 @@ export default function CtmtAttentionFaqPage() {
         <PageHero
           eyebrow="FAQ"
           title={title}
-          summary="Short answers drawn from the Boyle (2024) dissertation abstract."
+          summary="Short answers about the test and the 2024 dissertation that studied it."
           imageSrc={pageMedia.faqCtmt.src}
           imageAlt={pageMedia.faqCtmt.alt}
           priority
         />
 
         <AnswerCallout>
-          Canonical short answers for this cluster. Full brief:{' '}
+          The CTMT-2 is a timed trail-making test that can support an attention assessment. It does
+          not diagnose ADHD by itself. Full study:{' '}
           <Link href="/blog/ctmt-attention-trail-making-dissertation">CTMT-2 dissertation</Link>.
           Topic hub: <Link href="/topics/ctmt-attention">CTMT-2 & attentional assessment</Link>.
         </AnswerCallout>

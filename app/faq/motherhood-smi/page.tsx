@@ -28,6 +28,7 @@ export default function MotherhoodSmiFaqPage() {
     faqPageSchema(motherhoodSmiFaqs, pageUrl),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
+      { name: 'Questions and answers', path: '/faq' },
       { name: 'FAQ: Motherhood and SMI', path },
     ]),
   ]

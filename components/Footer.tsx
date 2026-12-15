@@ -35,8 +35,11 @@ export default function Footer() {
             <Link href="/experience" className="text-primary-500 hover:underline">
               Experience
             </Link>
-            <Link href="/faq/acquisition" className="text-primary-500 hover:underline">
-              Acquisition FAQ
+            <Link href="/about" className="text-primary-500 hover:underline">
+              About
+            </Link>
+            <Link href="/faq" className="text-primary-500 hover:underline">
+              FAQ
             </Link>
             <Link href="/publications" className="text-primary-500 hover:underline">
               Publications
@@ -52,6 +55,9 @@ export default function Footer() {
             </Link>
             <Link href="/linkedin" className="text-primary-500 hover:underline">
               LinkedIn
+            </Link>
+            <Link href="/media" className="text-primary-500 hover:underline">
+              Media kit
             </Link>
             <Link href="/contact" className="text-primary-500 hover:underline">
               Contact

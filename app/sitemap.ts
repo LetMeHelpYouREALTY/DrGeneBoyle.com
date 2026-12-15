@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'topics',
     'topics/motherhood-and-smi',
     'topics/ctmt-attention',
+    'faq',
     'faq/acquisition',
     'faq/motherhood-smi',
     'faq/ctmt-attention',
@@ -31,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'credentials',
     'contact',
     'linkedin',
+    'media',
     'about',
     'tags',
   ].map((route) => ({

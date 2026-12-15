@@ -26,6 +26,7 @@ export default function AcquisitionFaqPage() {
     faqPageSchema(acquisitionFaqs, `${siteMetadata.siteUrl}${path}`),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
+      { name: 'Questions and answers', path: '/faq' },
       { name: 'Advisory', path: '/advisory' },
       { name: 'Questions and answers', path },
     ]),

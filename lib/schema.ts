@@ -120,7 +120,12 @@ export function faqPageSchema(faqs: FaqItem[], pageUrl: string) {
   }
 }
 
-export function definedTermSchema(term: string, description: string, pageUrl: string) {
+export function definedTermSchema(
+  term: string,
+  description: string,
+  pageUrl: string,
+  setName: string
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'DefinedTerm',
@@ -129,8 +134,8 @@ export function definedTermSchema(term: string, description: string, pageUrl: st
     url: pageUrl,
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
-      name: 'Motherhood and SMI Glossary',
-      url: `${siteMetadata.siteUrl}/glossary`,
+      name: setName,
+      url: pageUrl.split('#')[0],
     },
   }
 }
@@ -173,7 +178,6 @@ export function webPageSchema({
       ? { mainEntity: { '@id': `${siteMetadata.siteUrl}/about#person` } }
       : {}),
     author: { '@id': `${siteMetadata.siteUrl}/about#person` },
-    about: { '@id': `${siteMetadata.siteUrl}/about#person` },
     ...(image
       ? {
           primaryImageOfPage: {
@@ -187,6 +191,53 @@ export function webPageSchema({
         }
       : {}),
   }
+}
+
+const boyle = {
+  '@type': 'Person',
+  '@id': `${siteMetadata.siteUrl}/about#person`,
+  name: siteIdentity.name,
+}
+
+export const publicationSchemas = {
+  '/blog/ctmt-attention-trail-making-dissertation': {
+    '@context': 'https://schema.org',
+    '@type': 'Thesis',
+    '@id': `${siteMetadata.siteUrl}/publications#boyle-2024`,
+    name: siteIdentity.publications[0].title,
+    author: boyle,
+    datePublished: siteIdentity.publications[0].date,
+    inSupportOf: 'Ph.D. Clinical Psychology',
+    sourceOrganization: { '@type': 'CollegeOrUniversity', name: 'Fielding Graduate University' },
+    identifier: { '@type': 'PropertyValue', propertyID: 'ProQuest', value: '31761032' },
+    url: 'https://www.proquest.com/openview/0c70556dac0d45f933c90922209e53c8/1',
+    sameAs: siteIdentity.publications[0].url,
+  },
+  '/blog/motherhood-reimagined-smi-parenting': {
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    '@id': `${siteMetadata.siteUrl}/publications#mizock-2019`,
+    headline: siteIdentity.publications[1].title,
+    author: [
+      { '@type': 'Person', name: 'Lauren Mizock' },
+      { '@type': 'Person', name: 'Andrea Laurel Merg' },
+      boyle,
+      { '@type': 'Person', name: 'Elysse Kompaniez-Dunigan' },
+    ],
+    datePublished: '2019',
+    pagination: '105-112',
+    isPartOf: {
+      '@type': 'PublicationIssue',
+      issueNumber: '2',
+      isPartOf: {
+        '@type': 'PublicationVolume',
+        volumeNumber: '42',
+        isPartOf: { '@type': 'Periodical', name: 'Psychiatric Rehabilitation Journal' },
+      },
+    },
+    identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: '10.1037/prj0000339' },
+    sameAs: 'https://doi.org/10.1037/prj0000339',
+  },
 }
 
 export function webSiteSchema() {

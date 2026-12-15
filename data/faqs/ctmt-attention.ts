@@ -6,6 +6,26 @@ export type FaqItem = {
 /** Visible FAQ copy + FAQPage schema source of truth (keep in sync). */
 export const ctmtAttentionFaqs: FaqItem[] = [
   {
+    question: 'What is the CTMT-2 test?',
+    answer:
+      'The Comprehensive Trail-Making Test, Second Edition (CTMT-2) is a timed test for ages 8 to 79. The person connects numbers and letters in order across five trails. It takes 5 to 15 minutes and reports T-scores with an average of 50.',
+  },
+  {
+    question: 'Can the CTMT-2 diagnose ADHD?',
+    answer:
+      'No. The CDC states that no single test diagnoses ADHD. The CTMT-2 can add information about visual search, sequencing and set-shifting within a wider evaluation by a qualified clinician.',
+  },
+  {
+    question: 'Does the CTMT-2 measure sustained attention?',
+    answer:
+      'Boyle (2024) found no significant link between CTMT-2 trails and the TEA-Ch2 Sustained Attention Index in 30 students. The dissertation concludes that the CTMT-2 may not adequately assess sustained attention.',
+  },
+  {
+    question: 'What were the limits of the 2024 study?',
+    answer:
+      'The sample was 30 students from general education classrooms, mostly male, with no comparison group diagnosed with ADHD. The analysis did not correct for multiple comparisons, so the results need to be repeated in larger and more varied samples.',
+  },
+  {
     question: 'What is Eugene Boyle’s CTMT-2 dissertation about?',
     answer:
       'Boyle, Eugene (2024) investigated the utility of the Comprehensive Trail Making Test-Second Edition (CTMT-2) for assessing attentional deficits among children and adolescents. The Fielding Graduate University dissertation (ProQuest 31761032; dated 2024-12-02) examined relationships between CTMT-2 performance and cognitive abilities, inattention ratings, and attentional capacities in a school-aged sample.',
