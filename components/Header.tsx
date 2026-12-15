@@ -24,7 +24,7 @@ const Header = () => {
           </span>
         </div>
       </Link>
-      <div className="flex items-center space-x-4 leading-5 sm:-mr-6 sm:space-x-6">
+      <div className="flex items-center space-x-4 leading-5 lg:-mr-6 sm:space-x-6">
         <div className="hidden items-center gap-x-3 lg:flex">
           {headerNavLinks
             .filter((link) => link.href !== '/')
