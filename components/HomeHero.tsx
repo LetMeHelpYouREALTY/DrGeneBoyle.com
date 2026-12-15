@@ -38,6 +38,7 @@ export default function HomeHero({ imageSrc, imageAlt }: HomeHeroProps) {
             fill
             className="object-cover"
             priority
+            fetchPriority="high"
             sizes="(max-width: 1024px) 100vw, 560px"
           />
         </div>
