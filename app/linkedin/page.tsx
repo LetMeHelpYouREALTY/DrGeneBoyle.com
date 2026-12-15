@@ -74,7 +74,7 @@ const experienceHighlights = [
   {
     title: 'Public-company CFO — Samaritan Pharmaceuticals',
     detail:
-      'Led AMEX IPO and SEC reporting; administered $2.3M+ NIH STTR grants; Registered U.S. Patent Agent integrating IP and finance (1995–2009).',
+      'CFO, COO and director (2000–2009). Managed SEC reporting, and was CFO when the company moved from the OTC Bulletin Board to the American Stock Exchange. Administered NIH small-business research grants and managed the patent portfolio as a USPTO-registered patent agent.',
   },
 ]
 

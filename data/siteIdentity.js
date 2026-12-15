@@ -11,7 +11,7 @@ const siteIdentity = {
   honorificSuffix: 'Ph.D.',
   jobTitle: 'Managing Director',
   headline:
-    'Managing Director · KLB Consultants | Private Equity · Acquisition Risk · Pre-IPO SPV | JD/MBA · Ph.D. | Former Public-Co CFO | Multifamily & Mixed-Use | CA · NV',
+    'Managing Director, KLB Consultants | Private Equity, Pre-IPO SPVs and Acquisition Risk | Multifamily and Mixed-Use Underwriting | Former Public-Company CFO | JD, MBA, Ph.D. | California and Nevada',
   worksFor: {
     name: 'KLB Consultants Ltd',
     url: 'https://www.linkedin.com/company/klb-consultants-ltd',
@@ -81,7 +81,7 @@ const siteIdentity = {
   ],
   credentials: [
     'Registered U.S. Patent Agent (USPTO, issued Feb 2004)',
-    'Real Estate Broker/Sales Agent (Bureau of Real Estate)',
+    'California Real Estate Salesperson, License 02282581 (California Department of Real Estate)',
   ],
   memberships: [
     'American Psychological Association',
