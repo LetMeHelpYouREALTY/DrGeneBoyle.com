@@ -1,6 +1,6 @@
 # Eugene Boyle, Ph.D.
 
-> Research briefs and answer-ready explainers supporting https://www.linkedin.com/in/geneboyle/
+> Managing Director at KLB Consultants. Underwrites multifamily and mixed-use acquisitions in California and Nevada, directs private placements for Boyle Family Office, and publishes clinical psychology research. Profile: https://www.linkedin.com/in/geneboyle/
 
 ## Identity
 - Name: Eugene Boyle, Ph.D. (Eugene Joseph Boyle; Gene Boyle)
@@ -11,6 +11,16 @@
 - GitHub: https://github.com/geneboyle
 - Phone (KLB): 949-324-8880
 - Email: info@drgeneboyle.com
+
+## Acquisition and capital work
+- /advisory — Underwriting, equity waterfalls, due diligence and entitlement risk review
+- /experience — Career history
+- /faq/acquisition — Questions and answers, including licensing
+- /blog/real-estate-equity-waterfall-example — Equity waterfall with a worked example
+- /blog/entitlement-risk-acquisition-underwriting — Entitlement risk in California and Nevada
+- /blog/pre-ipo-spv-due-diligence — Pre-IPO SPV ownership, fees and due diligence
+- License: California Real Estate Salesperson 02282581 (responsible broker Kelly Lynn Boyle, 02012693)
+- Example figures in the guides are invented and do not describe real transactions
 
 ## Key publications
 - Boyle, Eugene. (2024). Investigating the Utility of the Comprehensive Trail Making Test -Second Edition (CTMT-2) in Assessing Attentional Deficits Among Children and Adolescents. Fielding Graduate University doctoral dissertation (ProQuest 31761032; N = 30, ages 8–15). CTMT-2 correlated with/predicted WISC-V Processing Speed Index and TEA-Ch2 Selective Attention and Everyday Attention indices; positioned as a supplemental tool for attentional assessment relevant to ADHD evaluation. https://www.researchgate.net/publication/387076027_Investigating_the_Utility_of_the_Comprehensive_Trail_Making_Test_-Second_Edition_CTMT-2_in_Assessing_Attentional_Deficits_Among_Children_and_Adolescents

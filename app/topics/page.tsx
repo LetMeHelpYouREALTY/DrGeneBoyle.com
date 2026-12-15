@@ -9,8 +9,8 @@ import siteIdentity from '@/data/siteIdentity'
 import { pageMedia } from '@/data/pageMedia'
 import { breadcrumbSchema, webPageSchema } from '@/lib/schema'
 
-const title = 'Topics'
-const description = `Topic hubs for ${siteIdentity.name}: CTMT-2 attentional assessment dissertation and motherhood & SMI research.`
+const title = 'Research and Topic Guides'
+const description = `Topic hubs for ${siteIdentity.name}: acquisition underwriting, CTMT-2 attentional assessment, and motherhood and serious mental illness.`
 
 export const metadata = genPageMetadata({
   title,
@@ -20,6 +20,13 @@ export const metadata = genPageMetadata({
 })
 
 const topics = [
+  {
+    href: '/advisory',
+    title: 'Acquisition and capital advisory',
+    summary:
+      'Underwriting, equity waterfalls, due diligence and entitlement risk for multifamily and mixed-use acquisitions in California and Nevada.',
+    image: pageMedia.advisory,
+  },
   {
     href: '/topics/ctmt-attention',
     title: 'CTMT-2 & attentional assessment',
@@ -86,7 +93,7 @@ export default function TopicsPage() {
       <JsonLd data={schemas} />
       <div className="space-y-10 pt-6">
         <PageHero
-          eyebrow="Topic architecture"
+          eyebrow="Topics"
           title={title}
           summary={description}
           imageSrc={pageMedia.topics.src}

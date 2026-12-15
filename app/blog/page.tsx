@@ -9,9 +9,9 @@ import siteMetadata from '@/data/siteMetadata'
 import { breadcrumbSchema, webPageSchema } from '@/lib/schema'
 
 const POSTS_PER_PAGE = 5
-const title = 'Research Blog'
+const title = 'Insights on Acquisitions, Private Capital and Research'
 const description =
-  'Research briefs by Eugene Boyle, Ph.D. on CTMT-2 attentional assessment and motherhood & serious mental illness (SMI).'
+  'Short guides by Eugene Boyle, Ph.D. on equity waterfalls, entitlement risk and pre-IPO SPVs, with briefs on his clinical psychology research.'
 const path = '/blog'
 
 export const metadata = genPageMetadata({
@@ -35,7 +35,7 @@ export default async function BlogPage(props: { searchParams: Promise<{ page: st
     webPageSchema({ title, description, path, image: pageMedia.blog }),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
-      { name: 'Blog', path },
+      { name: 'Insights', path },
     ]),
   ]
 
@@ -44,7 +44,7 @@ export default async function BlogPage(props: { searchParams: Promise<{ page: st
       <JsonLd data={schemas} />
       <div className="space-y-8 pt-6">
         <PageHero
-          eyebrow="Blog"
+          eyebrow="Insights"
           title={title}
           summary={description}
           imageSrc={pageMedia.blog.src}
@@ -55,7 +55,6 @@ export default async function BlogPage(props: { searchParams: Promise<{ page: st
           posts={posts}
           initialDisplayPosts={initialDisplayPosts}
           pagination={pagination}
-          title="All Posts"
         />
       </div>
     </>

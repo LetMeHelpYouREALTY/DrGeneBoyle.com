@@ -14,6 +14,7 @@
   /* Brand tokens */
   --color-ink: #0b1f2a;
   --color-mist: #e8eef1;
+  --color-sun: #f2b84b;
   --color-accent: #2a9d8f;
   --color-accent-dark: #1f7a6f;
 
@@ -72,9 +73,16 @@
   }
 
   body {
-    background-image:
-      radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--color-accent) 16%, transparent), transparent 55%),
-      radial-gradient(900px 500px at 90% 0%, color-mix(in oklab, var(--color-ink) 10%, transparent), transparent 50%);
+    background-image: radial-gradient(
+        1200px 600px at 10% -10%,
+        color-mix(in oklab, var(--color-accent) 16%, transparent),
+        transparent 55%
+      ),
+      radial-gradient(
+        900px 500px at 90% 0%,
+        color-mix(in oklab, var(--color-sun) 18%, transparent),
+        transparent 50%
+      );
     background-attachment: fixed;
   }
 
@@ -96,7 +104,52 @@
     font-family: var(--font-display);
   }
 
+  /* Darker teal on light backgrounds so small labels meet WCAG AA */
   .text-accent {
+    color: var(--color-accent-dark);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-block;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: background-color 150ms;
+  }
+
+  .btn-primary {
+    background-color: var(--color-accent-dark);
+    color: white;
+
+    &:hover {
+      background-color: var(--color-ink);
+    }
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--color-accent-dark);
+    color: var(--color-accent-dark);
+
+    &:hover {
+      background-color: var(--color-mist);
+    }
+  }
+
+  .dark .btn-primary:hover {
+    background-color: var(--color-accent);
+  }
+
+  .dark .btn-secondary {
+    border-color: var(--color-accent);
+    color: white;
+
+    &:hover {
+      background-color: var(--color-accent-dark);
+    }
+  }
+
+  .dark .text-accent {
     color: var(--color-accent);
   }
 
@@ -110,6 +163,10 @@
 
   .bg-mist\/80 {
     background-color: color-mix(in oklab, var(--color-mist) 80%, transparent);
+  }
+
+  .dark .bg-mist\/80 {
+    background-color: color-mix(in oklab, var(--color-gray-900) 70%, transparent);
   }
 
   .border-accent\/40 {
@@ -241,4 +298,11 @@ input:-webkit-autofill:focus {
 .linkicon {
   display: inline-block;
   vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero,
+  .answer-callout {
+    animation: none;
+  }
 }

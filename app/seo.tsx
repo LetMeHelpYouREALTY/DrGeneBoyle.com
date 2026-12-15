@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 
 interface PageSEOProps {
-  title: string
+  title: string | { absolute: string }
   description?: string
   image?: string
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

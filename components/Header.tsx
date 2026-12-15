@@ -7,7 +7,7 @@ import SearchButton from './SearchButton'
 
 const Header = () => {
   let headerClass =
-    'flex items-center w-full justify-between py-6 border-b border-gray-200/70 dark:border-gray-800 bg-white/70 dark:bg-gray-950/70 backdrop-blur-md'
+    'flex items-center w-full justify-between py-6 border-b border-gray-200/70 dark:border-gray-800'
   if (siteMetadata.stickyNav) {
     headerClass += ' sticky top-0 z-50'
   }
@@ -20,12 +20,12 @@ const Header = () => {
             {siteMetadata.headerTitle}
           </span>
           <span className="text-accent hidden text-xs tracking-[0.14em] uppercase sm:block">
-            Research & Insights
+            Acquisitions · Capital · Research
           </span>
         </div>
       </Link>
       <div className="flex items-center space-x-4 leading-5 sm:-mr-6 sm:space-x-6">
-        <div className="no-scrollbar hidden max-w-40 items-center gap-x-4 overflow-x-auto sm:flex md:max-w-72 lg:max-w-96">
+        <div className="hidden items-center gap-x-3 lg:flex">
           {headerNavLinks
             .filter((link) => link.href !== '/')
             .map((link) => (

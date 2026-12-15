@@ -1,9 +1,9 @@
 const headerNavLinks = [
   { href: '/', title: 'Home' },
-  { href: '/blog', title: 'Blog' },
-  { href: '/topics', title: 'Topics' },
-  { href: '/publications', title: 'Publications' },
-  { href: '/linkedin', title: 'LinkedIn' },
+  { href: '/advisory', title: 'Advisory' },
+  { href: '/experience', title: 'Experience' },
+  { href: '/topics', title: 'Research' },
+  { href: '/blog', title: 'Insights' },
   { href: '/about', title: 'About' },
   { href: '/contact', title: 'Contact' },
 ]

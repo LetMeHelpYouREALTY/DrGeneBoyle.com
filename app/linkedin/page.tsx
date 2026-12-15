@@ -7,11 +7,11 @@ import siteIdentity from '@/data/siteIdentity'
 import siteMetadata from '@/data/siteMetadata'
 import { pageMedia } from '@/data/pageMedia'
 import { genPageMetadata } from 'app/seo'
-import { breadcrumbSchema, organizationSchema, personSchema, webPageSchema } from '@/lib/schema'
+import { breadcrumbSchema, webPageSchema } from '@/lib/schema'
 
-const title = 'Eugene Boyle, Ph.D. on LinkedIn'
+const title = 'LinkedIn Profile and Career Summary'
 const description =
-  'Professional profile overview for Eugene Boyle, Ph.D.—Managing Director at KLB Consultants, Fielding Clinical Psychology Ph.D., LinkedIn and ORCID links, and featured research.'
+  'The LinkedIn profile of Eugene Boyle, Ph.D. in brief: KLB Consultants, Boyle Family Office, public-company CFO experience, and links to his guides and research.'
 const path = '/linkedin'
 
 export const metadata = genPageMetadata({
@@ -22,6 +22,16 @@ export const metadata = genPageMetadata({
 })
 
 const featured = [
+  {
+    href: '/advisory',
+    title: 'Acquisition and capital advisory',
+    blurb: 'Underwriting, equity waterfalls and due diligence in California and Nevada.',
+  },
+  {
+    href: 'https://www.linkedin.com/newsletters/pre-ipo-market-intelligence-7270869533144297472/',
+    title: 'Newsletter: Pre-IPO Market Intelligence',
+    blurb: 'Published on LinkedIn. Covers late-stage private companies.',
+  },
   {
     href: '/blog/ctmt-attention-trail-making-dissertation',
     title: 'Dissertation: CTMT–2 & attentional deficits',
@@ -80,9 +90,7 @@ const experienceHighlights = [
 
 export default function LinkedInHubPage() {
   const schemas = [
-    personSchema(),
-    organizationSchema(),
-    webPageSchema({ title, description, path, image: pageMedia.linkedin }),
+    webPageSchema({ title, description, path, image: pageMedia.linkedin, type: 'ProfilePage' }),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: 'LinkedIn', path },
@@ -96,13 +104,13 @@ export default function LinkedInHubPage() {
         <PageHero
           eyebrow="Professional profile"
           title={title}
-          summary="Managing Director at KLB Consultants and clinical researcher—connect on LinkedIn or explore featured work below."
+          summary="The short version of linkedin.com/in/geneboyle, with links to the work behind it."
           imageSrc={pageMedia.linkedin.src}
           imageAlt={pageMedia.linkedin.alt}
           priority
           ctas={[
             { href: siteIdentity.linkedin, label: 'Open LinkedIn profile', primary: true },
-            { href: '/topics/motherhood-and-smi', label: 'Motherhood & SMI hub' },
+            { href: '/experience', label: 'Career experience' },
           ]}
         />
 
@@ -181,7 +189,7 @@ export default function LinkedInHubPage() {
 
         <section>
           <h2 className="font-display text-2xl font-semibold text-gray-900 dark:text-gray-100">
-            Featured research & pages
+            Featured work
           </h2>
           <ul className="mt-6 divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white/70 dark:divide-gray-700 dark:border-gray-700 dark:bg-gray-900/50">
             {featured.map((item) => (

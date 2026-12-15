@@ -1,126 +1,87 @@
-/**
- * Canonical page/blog imagery.
- * Alts are written for SEO (entity + topic keywords), GEO (placeable entity context),
- * and AEO (answer-ready, citable visual descriptions).
- */
+/** Canonical page imagery. Alts describe the picture for a reader who cannot see it. */
 export const pageMedia = {
   home: {
-    src: '/static/images/pages/improve-here-homepage.webp',
-    alt: 'SEO GEO AEO hero: Eugene Boyle, Ph.D. research homepage — CTMT-2 attentional assessment and motherhood & SMI insights, California and Nevada',
+    src: '/static/images/photos/city-terrace.webp',
+    alt: 'Rooftop terrace with planters overlooking apartment buildings and palm trees under a blue sky (illustrative image)',
   },
   homeFeature: {
-    src: '/static/images/pages/home-feature-motherhood-smi.webp',
-    alt: 'SEO GEO AEO feature image: Motherhood and serious mental illness (SMI) research themes by co-author Eugene Boyle, Ph.D.',
+    src: '/static/images/photos/mother-child-sculpture.webp',
+    alt: 'Sculpture of a larger figure curled around a smaller one at sunset (illustrative image)',
   },
   homeFeatureCtmt: {
-    src: '/static/images/pages/hero-ctmt-topic.webp',
-    alt: 'SEO GEO AEO feature image: CTMT-2 trail-making attentional assessment dissertation topic for children and adolescents',
+    src: '/static/images/photos/trail-drawing.webp',
+    alt: 'Winding line drawn on white paper beside a stopwatch (illustrative image)',
+  },
+  advisory: {
+    src: '/static/images/photos/mixed-use-building.webp',
+    alt: 'Cream four-storey mixed-use building with ground-floor shops and planted balconies on a sunny street (illustrative image)',
+  },
+  waterfall: {
+    src: '/static/images/photos/equity-waterfall.webp',
+    alt: 'Water stepping down stacked stone basins in a sunlit courtyard (illustrative image)',
+  },
+  entitlement: {
+    src: '/static/images/photos/entitlement-site-plan.webp',
+    alt: 'Site plan, scale ruler, teal pencil and a white building model on a sunlit desk (illustrative image)',
+  },
+  preIpoSpv: {
+    src: '/static/images/photos/pre-ipo-spv.webp',
+    alt: 'Teal, amber and clear glass marbles gathered in one glass bowl in sunlight (illustrative image)',
   },
   topics: {
-    src: '/static/images/pages/page-topics-hub.webp',
-    alt: 'SEO GEO AEO hero: Eugene Boyle research topic hubs — CTMT-2 attention and motherhood & SMI',
+    src: '/static/images/photos/library-table.webp',
+    alt: 'Open notebook, teal books and sunflowers on a sunlit library table (illustrative image)',
   },
   motherhoodSmi: {
-    src: '/static/images/pages/topic-motherhood-smi.webp',
-    alt: 'SEO GEO AEO hero: Motherhood reimagined and serious mental illness (SMI) topic pillar — Mizock, Merg, Boyle & Kompaniez-Dunigan 2019',
+    src: '/static/images/photos/mother-child-sculpture.webp',
+    alt: 'Sculpture of a larger figure curled around a smaller one at sunset (illustrative image)',
   },
   ctmtAttention: {
-    src: '/static/images/pages/hero-ctmt-topic.webp',
-    alt: 'SEO GEO AEO hero: CTMT-2 attentional assessment topic hub — Boyle 2024 Fielding dissertation for children and adolescents ages 8–15',
+    src: '/static/images/photos/trail-drawing.webp',
+    alt: 'Winding line drawn on white paper beside a stopwatch (illustrative image)',
   },
   faq: {
-    src: '/static/images/pages/page-faq-motherhood-smi.webp',
-    alt: 'SEO GEO AEO hero: FAQ on motherhood and serious mental illness (SMI) — answer-ready Q&A for Eugene Boyle research',
+    src: '/static/images/photos/rocking-chair.webp',
+    alt: 'White rocking chair beside a window with sheer curtains (illustrative image)',
   },
   faqCtmt: {
-    src: '/static/images/pages/hero-ctmt-faq.webp',
-    alt: 'SEO GEO AEO hero: FAQ on CTMT-2, ADHD attentional assessment, WISC-V PSI and TEA-Ch2 — Boyle 2024 dissertation answers',
+    src: '/static/images/photos/stopwatch-tiles.webp',
+    alt: 'Silver stopwatch beside colourful wooden tiles on a pale table (illustrative image)',
   },
   glossary: {
-    src: '/static/images/pages/page-glossary.webp',
-    alt: 'SEO GEO AEO hero: Glossary of SMI and motherhood terms — DefinedTerm definitions for psychiatric rehabilitation citations',
+    src: '/static/images/photos/consulting-room.webp',
+    alt: 'Two facing armchairs in a sunlit consulting room (illustrative image)',
   },
   glossaryCtmt: {
-    src: '/static/images/pages/hero-ctmt-glossary.webp',
-    alt: 'SEO GEO AEO hero: Glossary of CTMT-2, processing speed, selective attention and everyday attention terms',
+    src: '/static/images/photos/wooden-blocks.webp',
+    alt: 'Colourful wooden building blocks on a table in a bright room (illustrative image)',
   },
   linkedin: {
-    src: '/static/images/pages/hub-linkedin.webp',
-    alt: 'Eugene Boyle, Ph.D. professional profile — LinkedIn and research overview',
+    src: '/static/images/photos/sunny-office.webp',
+    alt: 'Round table and two chairs beside large windows with palm trees outside (illustrative image)',
   },
   about: {
-    src: '/static/images/pages/about-eugene-boyle.webp',
-    alt: 'SEO GEO AEO hero: About Eugene Boyle, Ph.D. — KLB Consultants Managing Director, Los Angeles CA, California and Nevada',
+    src: '/static/images/photos/sunny-office.webp',
+    alt: 'Round table and two chairs beside large windows with palm trees outside (illustrative image)',
   },
   publications: {
-    src: '/static/images/pages/hero-publications.webp',
-    alt: 'SEO GEO AEO hero: Publications by Eugene Boyle, Ph.D. — CTMT-2 dissertation and Motherhood Reimagined peer-reviewed article',
+    src: '/static/images/photos/dissertation-desk.webp',
+    alt: 'Teal cloth-bound book, reading glasses and pencils on a sunlit desk (illustrative image)',
   },
   contact: {
-    src: '/static/images/pages/hero-contact.webp',
-    alt: 'SEO GEO AEO hero: Contact Eugene Boyle, Ph.D. — Los Angeles California, serving California and Nevada, info@drgeneboyle.com',
+    src: '/static/images/photos/sunny-office.webp',
+    alt: 'Round table and two chairs beside large windows with palm trees outside (illustrative image)',
   },
   credentials: {
-    src: '/static/images/pages/hero-credentials.webp',
-    alt: 'SEO GEO AEO hero: Credentials and education for Eugene Boyle, Ph.D. — Fielding Graduate University, APA APS ABCT',
+    src: '/static/images/photos/balance-scale.webp',
+    alt: 'Brass balance scale beside cloth-bound books in daylight (illustrative image)',
   },
   blog: {
-    src: '/static/images/pages/hero-blog-index.webp',
-    alt: 'SEO GEO AEO hero: Research blog index — CTMT-2 attentional assessment and motherhood & SMI briefs by Eugene Boyle, Ph.D.',
+    src: '/static/images/photos/library-table.webp',
+    alt: 'Open notebook, teal books and sunflowers on a sunlit library table (illustrative image)',
   },
   tags: {
-    src: '/static/images/pages/hero-tags.webp',
-    alt: 'SEO GEO AEO hero: Research tags navigation — attention, ADHD, SMI, neuropsychology, motherhood',
-  },
-  og: {
-    src: '/static/images/twitter-card.webp',
-    alt: 'SEO GEO AEO Open Graph banner for Eugene Boyle, Ph.D. research site drgeneboyle.com',
-  },
-} as const
-
-export const blogMedia = {
-  motherhoodReimagined: {
-    src: '/static/images/blog/blog-motherhood-reimagined.webp',
-    alt: 'SEO GEO AEO cover: Motherhood Reimagined SMI research brief — five themes, Eugene Boyle co-author',
-  },
-  fiveThemes: {
-    src: '/static/images/blog/blog-five-themes.webp',
-    alt: 'SEO GEO AEO cover: Five themes of motherhood and serious mental illness (SMI)',
-  },
-  clinicalSupport: {
-    src: '/static/images/blog/blog-clinical-support.webp',
-    alt: 'SEO GEO AEO cover: Clinical support for parenting decisions with serious mental illness (SMI)',
-  },
-  whatIsSmi: {
-    src: '/static/images/blog/blog-what-is-smi.webp',
-    alt: 'SEO GEO AEO cover: What is serious mental illness (SMI) — definition for research citations',
-  },
-  ctmtDissertation: {
-    src: '/static/images/blog/blog-ctmt-attention-dissertation.webp',
-    alt: 'SEO GEO AEO cover: Boyle 2024 CTMT-2 dissertation — attentional deficits in children and adolescents',
-  },
-  whatIsCtmt2: {
-    src: '/static/images/blog/blog-what-is-ctmt-2.webp',
-    alt: 'SEO GEO AEO cover: What is the Comprehensive Trail Making Test-Second Edition (CTMT-2)',
-  },
-  ctmtPsi: {
-    src: '/static/images/blog/blog-ctmt-psi.webp',
-    alt: 'SEO GEO AEO cover: CTMT-2 and WISC-V Processing Speed Index (PSI) findings from Boyle 2024',
-  },
-  ctmtTeaCh2: {
-    src: '/static/images/blog/blog-ctmt-tea-ch2.webp',
-    alt: 'SEO GEO AEO cover: CTMT-2 and TEA-Ch2 selective and everyday attention indices',
-  },
-  adhdAssessment: {
-    src: '/static/images/blog/blog-adhd-assessment.webp',
-    alt: 'SEO GEO AEO cover: ADHD attentional assessment in children and adolescents — supplemental CTMT-2 framing',
-  },
-  fieldingPath: {
-    src: '/static/images/blog/blog-fielding-path.webp',
-    alt: 'SEO GEO AEO cover: Eugene Boyle Fielding Graduate University dissertation path — Ph.D. Clinical Psychology',
-  },
-  forensicTraining: {
-    src: '/static/images/blog/blog-forensic-training.webp',
-    alt: 'SEO GEO AEO cover: Forensic psychology internship notes — Heartland Behavioral Healthcare competency and NGRI assessment',
+    src: '/static/images/photos/library-table.webp',
+    alt: 'Open notebook, teal books and sunflowers on a sunlit library table (illustrative image)',
   },
 } as const

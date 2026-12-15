@@ -39,15 +39,39 @@ export function personSchema() {
       return resolved.startsWith('http') ? resolved : `${siteMetadata.siteUrl}${resolved}`
     })(),
     homeLocation: place,
-    worksFor: {
-      '@type': 'Organization',
-      name: siteIdentity.worksFor.name,
-      url: siteIdentity.worksFor.url,
-      description: siteIdentity.worksFor.description,
-    },
-    alumniOf: siteIdentity.education.map((edu) => ({
+    worksFor: [
+      {
+        '@type': 'Organization',
+        '@id': `${siteMetadata.siteUrl}/#organization`,
+        name: siteIdentity.worksFor.name,
+        url: siteIdentity.worksFor.url,
+      },
+      ...siteIdentity.additionalRoles.map((role) => ({
+        '@type': 'OrganizationRole',
+        roleName: role.name,
+        description: role.description,
+        worksFor: { '@type': 'Organization', name: role.organization },
+      })),
+    ],
+    hasCredential: [
+      ...siteIdentity.education.map((edu) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: edu.degree,
+        credentialCategory: 'degree',
+        recognizedBy: { '@type': 'EducationalOrganization', name: edu.school },
+      })),
+      ...siteIdentity.credentialRecords.map((credential) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: credential.name,
+        credentialCategory: credential.category,
+        identifier: credential.id,
+        recognizedBy: { '@type': 'Organization', name: credential.issuer },
+      })),
+    ],
+    memberOf: siteIdentity.memberships.map((name) => ({ '@type': 'Organization', name })),
+    alumniOf: [...new Set(siteIdentity.education.map((edu) => edu.school))].map((name) => ({
       '@type': 'EducationalOrganization',
-      name: edu.school,
+      name,
     })),
     knowsAbout: siteIdentity.knowsAbout,
     sameAs: siteIdentity.sameAs,
@@ -68,14 +92,14 @@ export function organizationSchema() {
     '@id': `${siteMetadata.siteUrl}/#organization`,
     name: siteIdentity.worksFor.name,
     description: siteIdentity.worksFor.description,
-    url: siteMetadata.siteUrl,
+    url: siteIdentity.worksFor.url,
     telephone: siteIdentity.telephone,
     areaServed: siteIdentity.address.areaServed.map((name) => ({
       '@type': 'AdministrativeArea',
       name,
     })),
     employee: { '@id': `${siteMetadata.siteUrl}/about#person` },
-    sameAs: [siteIdentity.worksFor.url, siteIdentity.linkedin],
+    sameAs: [siteIdentity.worksFor.url],
   }
 }
 
@@ -129,24 +153,25 @@ export function webPageSchema({
   description,
   path,
   image,
+  type = 'WebPage',
 }: {
   title: string
   description: string
   path: string
   image?: { src: string; alt: string }
+  type?: 'WebPage' | 'ProfilePage'
 }) {
   const pageUrl = `${siteMetadata.siteUrl}${path}`
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': type,
     name: title,
     description,
     url: pageUrl,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: siteMetadata.title,
-      url: siteMetadata.siteUrl,
-    },
+    isPartOf: { '@id': `${siteMetadata.siteUrl}/#website` },
+    ...(type === 'ProfilePage'
+      ? { mainEntity: { '@id': `${siteMetadata.siteUrl}/about#person` } }
+      : {}),
     author: { '@id': `${siteMetadata.siteUrl}/about#person` },
     about: { '@id': `${siteMetadata.siteUrl}/about#person` },
     ...(image
@@ -161,5 +186,49 @@ export function webPageSchema({
           },
         }
       : {}),
+  }
+}
+
+export function webSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteMetadata.siteUrl}/#website`,
+    name: siteMetadata.title,
+    url: siteMetadata.siteUrl,
+    description: siteMetadata.description,
+    publisher: { '@id': `${siteMetadata.siteUrl}/about#person` },
+  }
+}
+
+export function serviceSchema({
+  name,
+  description,
+  path,
+  offerings,
+}: {
+  name: string
+  description: string
+  path: string
+  offerings: { name: string; detail: string }[]
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${siteMetadata.siteUrl}${path}#service`,
+    name,
+    description,
+    serviceType: 'Real estate acquisition advisory',
+    provider: { '@id': `${siteMetadata.siteUrl}/#organization` },
+    areaServed: ['California', 'Nevada'].map((state) => ({ '@type': 'State', name: state })),
+    audience: { '@type': 'Audience', audienceType: 'Family offices and land developers' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name,
+      itemListElement: offerings.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: item.name, description: item.detail },
+      })),
+    },
   }
 }

@@ -1,16 +1,16 @@
 /** @type {import("pliny/config").PlinyConfig } */
 const siteMetadata = {
-  title: 'Eugene Boyle, Ph.D. — Research & Insights',
+  title: 'Eugene Boyle, Ph.D.',
   author: 'Eugene Boyle, Ph.D.',
   headerTitle: 'Eugene Boyle',
   description:
-    'Research briefs and answer-ready explainers from Eugene Boyle, Ph.D.—co-author of Motherhood reimagined (SMI & parenting), Managing Director at KLB Consultants, and Investment Director at Boyle Family Office.',
+    'Eugene Boyle, Ph.D. is Managing Director at KLB Consultants. He underwrites multifamily and mixed-use acquisitions in California and Nevada, directs private placements for Boyle Family Office, and publishes clinical psychology research.',
   language: 'en-us',
-  theme: 'system',
+  theme: 'light',
   siteUrl: 'https://www.drgeneboyle.com',
   siteRepo: 'https://github.com/LetMeHelpYouREALTY/DrGeneBoyle.com',
   siteLogo: `${process.env.BASE_PATH || ''}/static/images/logo.png`,
-  socialBanner: `${process.env.BASE_PATH || ''}/static/images/twitter-card.webp`,
+  socialBanner: `${process.env.BASE_PATH || ''}/static/images/share-card.jpg`,
   // Domain address via Cloudflare Email Routing — see docs/dns.md
   email: 'info@drgeneboyle.com',
   github: 'https://github.com/geneboyle',
