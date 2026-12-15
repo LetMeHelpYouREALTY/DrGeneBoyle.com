@@ -57,6 +57,7 @@ export default function PageHero({
           fill
           className="object-cover"
           priority={priority}
+          fetchPriority={priority ? 'high' : undefined}
           sizes="(max-width: 1024px) 100vw, 560px"
         />
       </div>
