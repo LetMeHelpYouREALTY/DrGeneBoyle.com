@@ -14,7 +14,7 @@ import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { notFound } from 'next/navigation'
 import JsonLd from '@/components/JsonLd'
-import { breadcrumbSchema } from '@/lib/schema'
+import { breadcrumbSchema, publicationSchemas } from '@/lib/schema'
 
 const defaultLayout = 'PostLayout'
 const layouts = {
@@ -108,6 +108,11 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
     }
   })
 
+  jsonLd['publisher'] = { '@id': `${siteMetadata.siteUrl}/about#person` }
+  jsonLd['mainEntityOfPage'] = jsonLd.url
+  const publication = publicationSchemas[`/${post.path}`]
+  if (publication) jsonLd['about'] = { '@id': publication['@id'] }
+
   const Layout = layouts[post.layout || defaultLayout]
 
   return (
@@ -115,6 +120,7 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
       <JsonLd
         data={[
           jsonLd,
+          ...(publication ? [publication] : []),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
             { name: 'Insights', path: '/blog' },

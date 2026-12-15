@@ -7,17 +7,27 @@ import tagData from 'app/tag-data.json'
 import { genPageMetadata } from 'app/seo'
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema } from '@/lib/schema'
 
 const POSTS_PER_PAGE = 5
+const acronyms = { adhd: 'ADHD', smi: 'SMI', 'ctmt-2': 'CTMT-2', 'pre-ipo': 'Pre-IPO' }
+const tagLabel = (tag: string) =>
+  acronyms[tag] ?? tag[0].toUpperCase() + tag.slice(1).replaceAll('-', ' ')
 
 export async function generateMetadata(props: {
   params: Promise<{ tag: string }>
 }): Promise<Metadata> {
   const params = await props.params
   const tag = decodeURI(params.tag)
+  const titles = sortPosts(allBlogs)
+    .filter((post) => post.tags?.some((t) => slug(t) === tag))
+    .slice(0, 1)
+    .map((post) => post.title)
+    .join('')
   return genPageMetadata({
-    title: tag,
-    description: `${siteMetadata.title} ${tag} tagged content`,
+    title: `${tagLabel(tag)} Articles`,
+    description: `Articles by Eugene Boyle, Ph.D. on ${tagLabel(tag)}${titles ? `, including “${titles}”` : ''}.`,
     alternates: {
       canonical: './',
       types: {
@@ -38,7 +48,7 @@ export const generateStaticParams = async () => {
 export default async function TagPage(props: { params: Promise<{ tag: string }> }) {
   const params = await props.params
   const tag = decodeURI(params.tag)
-  const title = tag[0].toUpperCase() + tag.split(' ').join('-').slice(1)
+  const title = tagLabel(tag)
   const filteredPosts = allCoreContent(
     sortPosts(allBlogs.filter((post) => post.tags && post.tags.map((t) => slug(t)).includes(tag)))
   )
@@ -51,11 +61,20 @@ export default async function TagPage(props: { params: Promise<{ tag: string }> 
   }
 
   return (
-    <ListLayout
-      posts={filteredPosts}
-      initialDisplayPosts={initialDisplayPosts}
-      pagination={pagination}
-      title={title}
-    />
+    <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Tags', path: '/tags' },
+          { name: title, path: `/tags/${tag}` },
+        ])}
+      />
+      <ListLayout
+        posts={filteredPosts}
+        initialDisplayPosts={initialDisplayPosts}
+        pagination={pagination}
+        title={title}
+      />
+    </>
   )
 }

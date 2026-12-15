@@ -6,7 +6,7 @@ import { genPageMetadata } from 'app/seo'
 import siteMetadata from '@/data/siteMetadata'
 import siteIdentity from '@/data/siteIdentity'
 import { pageMedia } from '@/data/pageMedia'
-import { breadcrumbSchema, webPageSchema } from '@/lib/schema'
+import { breadcrumbSchema, publicationSchemas, webPageSchema } from '@/lib/schema'
 
 const title = 'Publications'
 const description = `Peer-reviewed and dissertation publications by ${siteIdentity.name}, with links to research briefs on this site.`
@@ -26,7 +26,7 @@ const publications = [
       'Boyle, Eugene. (2024). Investigating the Utility of the Comprehensive Trail Making Test -Second Edition (CTMT-2) in Assessing Attentional Deficits Among Children and Adolescents. Doctoral dissertation, Fielding Graduate University (ProQuest 31761032).',
     href: '/blog/ctmt-attention-trail-making-dissertation',
     external:
-      'https://www.researchgate.net/publication/387076027_Investigating_the_Utility_of_the_Comprehensive_Trail_Making_Test_-Second_Edition_CTMT-2_in_Assessing_Attentional_Deficits_Among_Children_and_Adolescents',
+      'https://www.proquest.com/openview/0c70556dac0d45f933c90922209e53c8/1?pq-origsite=gscholar&cbl=18750&diss=y',
   },
   {
     year: '2019',
@@ -44,6 +44,7 @@ export default function PublicationsPage() {
       { name: 'Home', path: '/' },
       { name: 'Publications', path },
     ]),
+    ...Object.values(publicationSchemas),
   ]
 
   return (

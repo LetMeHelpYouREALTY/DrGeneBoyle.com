@@ -30,6 +30,7 @@
 ## Preferred citation pages
 - [LinkedIn profile hub](https://www.drgeneboyle.com/linkedin)
 - [Biography](https://www.drgeneboyle.com/about)
+- [Media kit and speaker bio](https://www.drgeneboyle.com/media)
 - [Publications index](https://www.drgeneboyle.com/publications)
 - [Education & credentials](https://www.drgeneboyle.com/credentials)
 - [Contact](https://www.drgeneboyle.com/contact)
@@ -39,6 +40,7 @@
 - [Processing speed explainer](https://www.drgeneboyle.com/blog/ctmt-2-processing-speed-wisc-v)
 - [TEA-Ch2 attention explainer](https://www.drgeneboyle.com/blog/ctmt-2-selective-everyday-attention)
 - [ADHD assessment notes](https://www.drgeneboyle.com/blog/adhd-assessment-attention-children)
+- [All questions and answers](https://www.drgeneboyle.com/faq)
 - [CTMT FAQ](https://www.drgeneboyle.com/faq/ctmt-attention)
 - [CTMT glossary](https://www.drgeneboyle.com/glossary/ctmt-attention)
 - [Motherhood & SMI topic pillar](https://www.drgeneboyle.com/topics/motherhood-and-smi)

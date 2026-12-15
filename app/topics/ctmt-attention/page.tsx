@@ -10,7 +10,7 @@ import { breadcrumbSchema, webPageSchema } from '@/lib/schema'
 
 const title = 'CTMT-2 & Attentional Assessment'
 const description =
-  'Topic hub for Eugene Boyle’s 2024 Fielding dissertation on the Comprehensive Trail Making Test-Second Edition (CTMT-2) in children and adolescents—research brief, explainers, FAQ, and glossary.'
+  'Guides to the CTMT-2 trail-making test, WISC-V processing speed and TEA-Ch2 attention scores, with results from Eugene Boyle’s 2024 dissertation.'
 const path = '/topics/ctmt-attention'
 
 export const metadata = genPageMetadata({
@@ -23,7 +23,8 @@ export const metadata = genPageMetadata({
 const keyTakeaways = [
   'Boyle (2024) studied CTMT-2 with WISC-V, CAt-C, and TEA-Ch2 in ages 8–15 (N = 30).',
   'CTMT-2 performance related to processing speed (PSI) and TEA-Ch2 selective/everyday attention.',
-  'Abstract frames CTMT-2 as a supplemental tool for comprehensive attentional assessment.',
+  'CTMT-2 trails did not predict sustained attention or inattention ratings.',
+  'The CTMT-2 can support a wider assessment. It does not diagnose ADHD by itself.',
 ]
 
 const clusterLinks = [
@@ -31,18 +32,18 @@ const clusterLinks = [
     href: '/blog/ctmt-attention-trail-making-dissertation',
     label: 'Research brief: CTMT-2 dissertation (Boyle, 2024)',
   },
-  { href: '/blog/what-is-ctmt-2', label: 'Definition: What is the CTMT-2?' },
+  { href: '/blog/what-is-ctmt-2', label: 'What is the CTMT-2? Ages, trails and index scores' },
   {
     href: '/blog/ctmt-2-processing-speed-wisc-v',
-    label: 'Explainer: CTMT-2 and WISC-V processing speed',
+    label: 'WISC-V Processing Speed Index and the CTMT-2',
   },
   {
     href: '/blog/ctmt-2-selective-everyday-attention',
-    label: 'Explainer: CTMT-2 and TEA-Ch2 attention indices',
+    label: 'TEA-Ch2 subtests, index scores and the CTMT-2',
   },
   {
     href: '/blog/adhd-assessment-attention-children',
-    label: 'Practice notes: ADHD attentional assessment',
+    label: 'How attention is assessed in children with possible ADHD',
   },
   { href: '/faq/ctmt-attention', label: 'FAQ: CTMT-2 & attention' },
   { href: '/glossary/ctmt-attention', label: 'Glossary: CTMT-2 terms' },
@@ -66,7 +67,7 @@ export default function CtmtAttentionTopicPage() {
         <PageHero
           eyebrow="Topic hub"
           title={title}
-          summary="Citable pillar for Boyle’s CTMT-2 dissertation on attentional assessment in children and adolescents."
+          summary="What the CTMT-2 measures and what a 2024 dissertation found when 30 students took it."
           imageSrc={pageMedia.ctmtAttention.src}
           imageAlt={pageMedia.ctmtAttention.alt}
           priority
@@ -81,9 +82,9 @@ export default function CtmtAttentionTopicPage() {
         />
 
         <AnswerCallout>
-          Doctoral dissertation by Boyle, Eugene (Fielding Graduate University, 2024-12-02; ProQuest
-          31761032). Full text on ResearchGate / ProQuest—this hub summarizes the abstract for
-          citation and navigation.
+          The CTMT-2 is a timed test in which a person connects numbers and letters in order. Eugene
+          Boyle’s 2024 dissertation found that it tracked processing speed, selective attention and
+          everyday attention in 30 students, but not sustained attention.
         </AnswerCallout>
 
         <section>
@@ -99,7 +100,7 @@ export default function CtmtAttentionTopicPage() {
 
         <section>
           <h2 className="font-display text-2xl font-semibold text-gray-900 dark:text-gray-100">
-            Cluster pages
+            Guides and answers
           </h2>
           <ul className="mt-4 space-y-3">
             {clusterLinks.map((link) => (
